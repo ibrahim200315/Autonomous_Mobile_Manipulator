@@ -1,0 +1,43 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    wheel_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+arm_controller:
+  ros__parameters:
+    joints:
+      - Joint_J2
+      - Joint_J3
+      #- Joint_J4
+      - Joint_GBR
+      - Joint_GBL
+      - Joint_GJR
+      - Joint_GJL
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+
+wheel_controller:
+  ros__parameters:
+    joints:
+      - Joint_FL
+      - Joint_FR
+      - Joint_BL
+      - Joint_BR
+      - Joint_RB
+      - Joint_J1
+    command_interfaces:
+      - velocity
+    state_interfaces:
+      - velocity
+      - position
