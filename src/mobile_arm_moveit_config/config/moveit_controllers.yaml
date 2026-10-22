@@ -1,0 +1,15 @@
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+
+moveit_simple_controller_manager:
+  controller_names:
+    - arm_controller
+  arm_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    joints:
+      - Joint_J2
+      - Joint_J3
+      - Joint_GBL
+      - Joint_GJL
+      - Joint_GBR
+      - Joint_GJR

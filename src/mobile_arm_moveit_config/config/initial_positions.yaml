@@ -1,0 +1,12 @@
+# Default initial positions for mobile_arm_description's ros2_control fake system
+
+initial_positions:
+  Joint_GBL: 0
+  Joint_GBR: 0
+  Joint_GJL: 0
+  Joint_GJR: 0
+  Joint_J1: 0
+  Joint_J2: 0
+  Joint_J3: 0
+  Joint_J4: 0
+  Joint_RB: 0
