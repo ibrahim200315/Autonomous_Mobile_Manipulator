@@ -1,6 +1,7 @@
 import os
 import time
 import socket
+import math
 import cv2
 import mediapipe as mp
 
@@ -39,9 +40,14 @@ with HandLandmarker.create_from_options(options) as landmarker:
             h, w, _ = frame.shape
             for p in hand:                               # draw the 21 points
                 cv2.circle(frame, (int(p.x * w), int(p.y * h)), 4, (0, 255, 0), -1)
-            tip = hand[8]                                # 8 = index fingertip
+            tip = hand[8] 
+            thumb = hand[4] 
+            palm = hand[9]
+            wrist = hand[0]                              # 8 = index fingertip
             print(f"x={tip.x:.2f}  y={tip.y:.2f}")
-            sock.sendto(f"{tip.x:.3f},{tip.y:.3f}".encode(), ROS_ADDRESS)
+            pinch = math.hypot(thumb.x - tip.x, thumb.y - tip.y)
+            print(f"pinch={pinch:.3f}")
+            sock.sendto(f"{wrist.x:.3f},{wrist.y:.3f},{pinch:.3f}".encode(), ROS_ADDRESS)
 
         cv2.imshow("hand test", frame)
         if cv2.waitKey(1) & 0xFF == ord("q"):
