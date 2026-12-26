@@ -149,8 +149,7 @@
     <disable_collisions link1="Link_J1" link2="lidar_link" reason="Never"/>
     <disable_collisions link1="Link_J2" link2="Link_J3" reason="Adjacent"/>
     <disable_collisions link1="Link_J2" link2="Link_RB" reason="Never"/>
-    <disable_collisions link1="Link_J2" link2="base_link" reason="Never"/>
-    <disable_collisions link1="Link_J2" link2="lidar_link" reason="Default"/>
+    <disable_collisions link1="Link_J2" link2="base_link" reason="Never"/> 
     <disable_collisions link1="Link_J3" link2="Link_J4" reason="Adjacent"/>
     <disable_collisions link1="Link_RB" link2="base_link" reason="Adjacent"/>
     <disable_collisions link1="Link_RB" link2="lidar_link" reason="Never"/>
