@@ -796,7 +796,7 @@
 <joint name="lidar_joint" type="fixed">
   <parent link="base_link"/>
   <child link="lidar_link"/>
-  <origin xyz="0.40 -0.255 0.03" rpy="0 0 0"/>
+  <origin xyz="-0.12 -0.255 0.03" rpy="0 0 0"/>
 </joint> 
 
   <ros2_control name="mobile_arm" type="system">
@@ -882,13 +882,13 @@
             name="gz_ros2_control::GazeboSimROS2ControlPlugin">
       <parameters>/home/ibrahim/arm_ws/install/mobile_arm_description/share/mobile_arm_description/config/controllers.yaml</parameters>
     </plugin>
-   <!--  <plugin
+   <plugin
     filename="ignition-gazebo-sensors-system"
     name="gz::sim::systems::Sensors">
     <render_engine>ogre2</render_engine>
-  </plugin> -->
+  </plugin>
   </gazebo>
-  <!-- LiDAR Sensor Plugin 
+  <!-- LiDAR Sensor Plugin -->
 <gazebo reference="lidar_link">
   <sensor name="gpu_lidar" type="gpu_lidar">
     <topic>lidar</topic>
@@ -911,6 +911,6 @@
     <alwaysOn>1</alwaysOn>
     <visualize>true</visualize>
   </sensor>
-</gazebo> -->
+</gazebo>
 
 </robot>
